@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>MEDIA - Player</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:#080808;
+  color:white;
+  font-family:Arial,sans-serif;
+}
+
+header{
+  padding:20px;
+  background:#111;
+  font-weight:bold;
+  letter-spacing:2px;
+}
+
+main{
+  width:100%;
+  max-width:950px;
+  margin:25px auto;
+  padding:12px;
+}
+
+.player{
+  width:100%;
+  margin:auto;
+  background:#000;
+  border-radius:8px;
+  overflow:hidden;
+}
+
+video{
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:85vh;
+  object-fit:contain;
+  background:#000;
+}
+
+.info{
+  color:#aaa;
+  margin-top:20px;
+  overflow-wrap:anywhere;
+}
+
+.ad-slot{
+  margin-top:25px;
+  min-height:90px;
+  background:#151515;
+  border-radius:6px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#777;
+  font-size:12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>MEDIA</header>
+
+<main>
+
+  <div class="player">
+    <video
+      id="video"
+      controls
+      autoplay
+      playsinline
+      preload="auto">
+    </video>
+  </div>
+
+  <div class="info">
+    <h3>MEDIA — Video Player</h3>
+    <p id="status">Memuat video...</p>
+  </div>
+
+  <div class="ad-slot">
+    ADVERTISEMENT
+  </div>
+
+</main>
+
+<script>
+const params = new URLSearchParams(location.search);
+const mov = params.get("mov");
+
+const video = document.getElementById("video");
+const status = document.getElementById("status");
+
+if (!mov || !/^[a-zA-Z0-9_-]+$/.test(mov)) {
+
+  status.textContent = "ID video tidak valid.";
+
+} else {
+
+  video.src =
+    "https://cdn.slicedrv.com/" +
+    encodeURIComponent(mov) + ".mp4";
+
+  video.addEventListener("loadedmetadata", async () => {
+    status.textContent = "Video berhasil dimuat.";
+
+    try {
+      await video.play();
+      status.textContent = "Video sedang diputar.";
+    } catch (error) {
+      status.textContent =
+        "Autoplay diblokir. Tekan tombol Play untuk menonton.";
+    }
+  }, { once: true });
+
+  video.addEventListener("error", () => {
+    status.textContent = "Video gagal dimuat.";
+  });
+
+}
+</script>
+ <!-- Histats.com  START  (aync)-->
+<script type="text/javascript">var _Hasync= _Hasync|| [];
+_Hasync.push(['Histats.start', '1,5068168,4,0,0,0,00010000']);
+_Hasync.push(['Histats.fasi', '1']);
+_Hasync.push(['Histats.track_hits', '']);
+(function() {
+var hs = document.createElement('script'); hs.type = 'text/javascript'; hs.async = true;
+hs.src = ('//s10.histats.com/js15_as.js');
+(document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(hs);
+})();</script>
+<noscript><a href="/" target="_blank"><img  src="//sstatic1.histats.com/0.gif?5068168&101" alt="counter create hit" border="0"></a></noscript>
+<!-- Histats.com  END  -->
+</body>
+</html>
